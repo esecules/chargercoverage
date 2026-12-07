@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://chargercoverage.com/</loc></url>
+  <url><loc>https://chargercoverage.com/reachability.html</loc></url>
+  <url><loc>https://chargercoverage.com/closest.html</loc></url>
+  {% for network in networks %}
+  <url><loc>https://chargercoverage.com/network/{{ network|urlencode|replace('/', '%2F') }}/reachability.html</loc></url>
+  <url><loc>https://chargercoverage.com/network/{{ network|urlencode|replace('/', '%2F') }}/closest.html</loc></url>
+  {% endfor %}
+</urlset>

@@ -1,0 +1,11 @@
+# Charger Coverage
+
+> Interactive EV charging network coverage maps for the USA and Canada. Shows how reachable areas are from the public charging network based on vehicle range and charging network.
+
+## Pages
+- [Home](https://chargercoverage.com/): overview, supported networks and data source
+- [Charging Reachability](https://chargercoverage.com/reachability.html): map of areas reachable on a round trip from chargers
+- [Closest Charger Distance](https://chargercoverage.com/closest.html): map of distance to the nearest charger
+
+## Data
+- Source for Charging Station Locations: US Department of Energy Alternative Fuels Data Center (https://afdc.energy.gov/stations)

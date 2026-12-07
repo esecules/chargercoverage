@@ -1,0 +1,122 @@
+.geocoding-search {
+    position: fixed;
+    top: 72px;
+    left: 16px;
+    z-index: 1000;
+}
+
+.geocoding-search__toggle {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #24292f;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    cursor: pointer;
+}
+
+.geocoding-search__toggle:focus-visible {
+    outline: 2px solid #1769aa;
+    outline-offset: 2px;
+}
+
+.geocoding-search__panel {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px);
+    width: min(320px, calc(100vw - 80px));
+}
+
+.geocoding-search__panel[hidden] {
+    display: none;
+}
+
+.geocoding-search__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font:
+        14px system-ui,
+        sans-serif;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.geocoding-search__results:not(:empty) {
+    margin-top: 4px;
+    padding: 4px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font:
+        14px system-ui,
+        sans-serif;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.geocoding-search__result {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.geocoding-search__result:hover,
+.geocoding-search__result:focus-visible {
+    background: #e9f2ff;
+}
+
+@media (max-width: 640px) {
+    .geocoding-search {
+        top: 120px;
+        left: 8px;
+    }
+
+    .geocoding-search__panel {
+        width: min(320px, calc(100vw - 72px));
+    }
+}
+
+.geocoding-search__toggle,
+.geocoding-search__input,
+.geocoding-search__results:not(:empty) {
+    border-color: #cbdcd6;
+    border-radius: 12px;
+    color: #17352f;
+    box-shadow: 0 4px 18px rgb(22 53 47 / 15%);
+}
+
+.geocoding-search__toggle:hover,
+.geocoding-search__toggle[aria-expanded='true'] {
+    background: #e2f3eb;
+    border-color: #80ae9e;
+}
+
+.geocoding-search__input:focus-visible,
+.geocoding-search__result:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.geocoding-search__results:not(:empty) {
+    max-height: min(50vh, 360px);
+    overflow-y: auto;
+}
+
+@media (min-width: 641px) and (max-width: 1500px) {
+    .geocoding-search {
+        top: 128px;
+    }
+}

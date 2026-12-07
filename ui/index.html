@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Charger Coverage - EV Charging Network Coverage Maps</title>
+        <meta charset="UTF-8" />
+        <meta name="msvalidate.01" content="0EE1D22B5CBAB4882C1ED50E25AB7706" />
+        <meta
+            name="description"
+            content="Charger Coverage provides interactive EV charging network coverage maps for the USA and Canada. You can view customized maps based on your vehicle's range, your favorite charging networks and how far you'd prefer to drive on a single charge."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="canonical" href="https://chargercoverage.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Charger Coverage" />
+        <meta
+            property="og:title"
+            content="Charger Coverage - EV Charging Network Coverage Maps"
+        />
+        <meta
+            property="og:description"
+            content="Interactive EV charging network coverage maps for the USA and Canada, based on your vehicle's range and favorite charging networks."
+        />
+        <meta property="og:url" content="https://chargercoverage.com/" />
+        <meta
+            property="og:image"
+            content="https://chargercoverage.com/public/img/reachability_map.jpg"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "name": "Charger Coverage",
+                        "url": "https://chargercoverage.com/"
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "name": "Charger Coverage EV Charging Coverage Maps",
+                        "url": "https://chargercoverage.com/",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "description": "Interactive EV charging network coverage maps for the USA and Canada."
+                    },
+                    {
+                        "@type": "Dataset",
+                        "name": "EV charging reachability for Canada and USA",
+                        "description": "Charging reachability derived from the US Department of Energy Alternative Fuels Data Center station data.",
+                        "url": "https://chargercoverage.com/",
+                        "isBasedOn": "https://afdc.energy.gov/stations",
+                        "creator": {
+                            "@type": "Person",
+                            "name": "Charger Coverage"
+                        }
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <main>
+            <div class="bg-slate-50 text-slate-900">
+                <header class="border-b border-solid border-slate-200 bg-white">
+                    <div
+                        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8"
+                    >
+                        <a
+                            href="/"
+                            class="text-lg font-bold tracking-tight text-slate-900 no-underline"
+                            >Charger Coverage</a
+                        >
+                        <nav
+                            aria-label="Main navigation"
+                            class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold"
+                        >
+                            <a
+                                class="text-slate-600 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+                                href="#maps"
+                                >Explore maps</a
+                            >
+                            <a
+                                class="text-slate-600 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+                                href="#data"
+                                >About the data</a
+                            >
+                        </nav>
+                    </div>
+                </header>
+                <section class="bg-slate-900 text-white">
+                    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+                        <p
+                            class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-300"
+                        >
+                            EV charging coverage maps
+                        </p>
+                        <h1
+                            class="mb-5 mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl"
+                        >
+                            Can you go there in an EV?
+                        </h1>
+                        <p
+                            class="max-w-2xl text-lg leading-relaxed text-slate-300"
+                        >
+                            The answer is probably yes! See where you can take
+                            your electric vehicle on a trip around Canada and
+                            the US using the public charging networks of your
+                            choice.
+                        </p>
+                        <p
+                            class="max-w-2xl text-lg leading-relaxed text-slate-300"
+                        >
+                            Find out where you can reach easily and where it
+                            requires more planning.
+                        </p>
+                        <p
+                            class="max-w-2xl text-lg leading-relaxed text-slate-300"
+                        >
+                            The database will be updated periodically with new
+                            charger data, as well as new features. I hope you
+                            find it useful.
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a
+                                href="/reachability.html"
+                                class="rounded-lg bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 no-underline hover:bg-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                >Explore reachability →</a
+                            >
+                            <a
+                                href="/closest.html"
+                                class="rounded-lg border border-solid border-slate-500 px-5 py-3 text-sm font-bold text-white no-underline hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                >How close is charging?</a
+                            >
+                        </div>
+                    </div>
+                </section>
+                <section
+                    id="maps"
+                    class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20"
+                >
+                    <p
+                        class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-700"
+                    >
+                        Choose your view
+                    </p>
+                    <h2 class="mb-3 mt-3 text-3xl font-bold tracking-tight">
+                        Maps
+                    </h2>
+                    <p class="mb-8 max-w-2xl leading-relaxed text-slate-600">
+                        Explore the charging network from two perspectives.
+                    </p>
+                    <div class="grid gap-6 md:grid-cols-2">
+                        <article
+                            class="overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm"
+                        >
+                            <a
+                                href="/reachability.html"
+                                tabindex="-1"
+                                aria-hidden="true"
+                                ><img
+                                    src="/img/reachability_map.jpg"
+                                    alt=""
+                                    class="block aspect-video w-full object-cover"
+                                    loading="lazy"
+                            /></a>
+                            <div class="p-6 sm:p-8">
+                                <p
+                                    class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-700"
+                                >
+                                    Coverage
+                                </p>
+                                <h3 class="mb-3 mt-2 text-2xl font-bold">
+                                    <a
+                                        href="/reachability.html"
+                                        class="text-slate-900 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+                                        >Charging reachability →</a
+                                    >
+                                </h3>
+                                <p class="mb-0 leading-relaxed text-slate-600">
+                                    This map shows the reach of the charging
+                                    network as if it were a cellular network
+                                    map. It is colored by the number of chargers
+                                    that reach each cell. It highlights how easy
+                                    it is to get to a location from the charging
+                                    network.
+                                </p>
+                                <p class="mb-0 leading-relaxed text-slate-600">
+                                    However, it does not take into account the
+                                    direction you may approach from. For
+                                    instance, a given location may be very
+                                    reachable from the east, but not from the
+                                    west.
+                                </p>
+                            </div>
+                        </article>
+                        <article
+                            class="overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm"
+                        >
+                            <a
+                                href="/closest.html"
+                                tabindex="-1"
+                                aria-hidden="true"
+                                ><img
+                                    src="/img/closest_charging_map.jpg"
+                                    alt=""
+                                    class="block aspect-video w-full object-cover"
+                                    loading="lazy"
+                            /></a>
+                            <div class="p-6 sm:p-8">
+                                <p
+                                    class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-700"
+                                >
+                                    Proximity
+                                </p>
+                                <h3 class="mb-3 mt-2 text-2xl font-bold">
+                                    <a
+                                        href="/closest.html"
+                                        class="text-slate-900 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+                                        >Distance to closest charger →</a
+                                    >
+                                </h3>
+                                <p class="mb-0 leading-relaxed text-slate-600">
+                                    This map is colored based on the distance to
+                                    the nearest charging station. Higher
+                                    intensity color means you are closer to a
+                                    charger. It has all the same features as the
+                                    reachability map, but it just puts emphasis
+                                    on how close you are to charging rather than
+                                    how dense the charging infrastructure is.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+                <section class="bg-white">
+                    <div
+                        class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2"
+                    >
+                        <div>
+                            <h2 class="mt-0 text-2xl font-bold tracking-tight">
+                                Reading the maps
+                            </h2>
+                            <p class="leading-relaxed text-slate-600">
+                                You can right click (or long press) on any cell
+                                and you'll be able to see all the areas with
+                                chargers that reach your chosen cell.
+                            </p>
+                            <p class="leading-relaxed text-slate-600">
+                                The maps have green, purple and red areas
+                                representing different levels of coverage:
+                            </p>
+                            <ul
+                                class="space-y-3 pl-5 leading-relaxed text-slate-700"
+                            >
+                                <li>
+                                    <strong class="text-emerald-700"
+                                        >Green:</strong
+                                    >
+                                    reachable on a round trip within your ideal
+                                    range.
+                                </li>
+                                <li>
+                                    <strong class="text-purple-700"
+                                        >Purple:</strong
+                                    >
+                                    a round trip beyond your ideal range.
+                                </li>
+                                <li>
+                                    <strong class="text-red-700">Red:</strong>
+                                    one-way only; you'll need somewhere to
+                                    charge before returning.
+                                </li>
+                            </ul>
+                        </div>
+                        <div id="data">
+                            <h2 class="mt-0 text-2xl font-bold tracking-tight">
+                                Built on open data
+                            </h2>
+                            <p class="leading-relaxed text-slate-600">
+                                Charging data for the USA and Canada comes from
+                                the
+                                <a
+                                    class="font-semibold text-emerald-700 underline"
+                                    href="https://afdc.energy.gov/stations"
+                                    >US Department of Energy Alternative Fuels
+                                    Data Center</a
+                                >, with road data from
+                                <a
+                                    class="font-semibold text-emerald-700 underline"
+                                    href="https://openstreetmap.org"
+                                    >OpenStreetMap</a
+                                >. Data is updated periodically.
+                            </p>
+                            <p class="leading-relaxed text-slate-600">
+                                I hope to expand coverage to other countries
+                                when I find reliable public data sources.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+                    <h2 class="mt-0 text-2xl font-bold tracking-tight">
+                        Supported networks
+                    </h2>
+                    <p class="leading-relaxed text-slate-600">
+                        You can filter to see coverage maps for an individual
+                        charging network, as well as the minimum number of DC,
+                        L2 and L1 plugs per station.
+                    </p>
+                    <ul
+                        id="network-list"
+                        class="grid list-none grid-cols-2 gap-3 p-0 text-sm font-semibold text-emerald-700 sm:grid-cols-3 md:grid-cols-4"
+                    >
+                        {% for network in networks %}
+                        <li>
+                            <a href="/network/{{ network }}/reachability.html"
+                                >{{ network }}</a
+                            >
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <aside class="mx-auto max-w-6xl px-5 pb-14 sm:px-8">
+                    <h2 class="mt-0 text-2xl font-bold tracking-tight">
+                        About Me
+                    </h2>
+                    <p class="leading-relaxed text-slate-600">
+                        I am a software engineer from the Vancouver, BC area
+                        with experience mostly in back-end systems. This website
+                        is a hobby of mine.
+                    </p>
+                    <p class="leading-relaxed text-slate-600">
+                        I created it because I am waiting for my first EV to
+                        arrive. I wanted to know how well the charging network
+                        is connected. I also wanted to know which areas require
+                        more care in sticking to a planned route and which can
+                        accommodate improvisation.
+                    </p>
+                </aside>
+            </div>
+        </main>
+        <footer
+            class="bg-slate-900 px-5 py-8 text-center text-sm text-slate-300"
+        >
+            <p class="m-0">
+                &copy; 2026 chargercoverage.com &ndash; all rights reserved.
+            </p>
+        </footer>
+        <script type="module" src="/src/faro.ts"></script>
+    </body>
+</html>

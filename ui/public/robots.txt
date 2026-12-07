@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chargercoverage.com/sitemap.xml

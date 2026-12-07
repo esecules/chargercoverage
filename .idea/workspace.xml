@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="10da3178-2725-4835-ad17-1bdc19514347" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="7c420ad2-a7b2-46ed-bdd3-7eac7d49f899" value="" />
+    </colors>
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="1440" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/chargercoverage-256" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.4796320596626322" />
+      <entry key="MS500" value="1.863339558574412" />
+      <entry key="S2" value="1.963929807740643" />
+      <entry key="S5" value="1.9854127202602956" />
+      <entry key="S10" value="1.9926795657513536" />
+      <entry key="S30" value="1.9975538766096193" />
+      <entry key="S60" value="1.9987762070325277" />
+      <entry key="M2" value="2.001689128770666" />
+      <entry key="M5" value="6.271783988418617" />
+      <entry key="M10" value="67.33302334918429" />
+      <entry key="M15" value="175.19943970994652" />
+      <entry key="M30" value="488.0016977247368" />
+      <entry key="H1" value="838.7580596898292" />
+      <entry key="H2" value="1108.6914964371272" />
+      <entry key="H4" value="1277.4214536873574" />
+      <entry key="D1" value="1439.103566307716" />
+      <entry key="W1" value="1468.9597222579248" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.881588304071285E-173" />
+      <entry key="S10" value="7.356532953816408E-87" />
+      <entry key="S30" value="4.4223050528745597E-29" />
+      <entry key="S60" value="1.3785059622725232E-14" />
+      <entry key="M2" value="2.562223501343165E-7" />
+      <entry key="M5" value="0.00602574519497339" />
+      <entry key="M10" value="0.17338061636811147" />
+      <entry key="M15" value="0.53155333195172" />
+      <entry key="M30" value="1.6300578478709231" />
+      <entry key="H1" value="2.8547797104384447" />
+      <entry key="H2" value="3.778051020985803" />
+      <entry key="H4" value="4.346283383784341" />
+      <entry key="D1" value="4.8845874469735" />
+      <entry key="W1" value="4.983346985891972" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1108290896373" />
+      <entry key="MS500" value="1.7611679717646365" />
+      <entry key="S2" value="1.9365261070810005" />
+      <entry key="S5" value="1.97429196153789" />
+      <entry key="S10" value="1.9870922331488043" />
+      <entry key="S30" value="1.9956854046286319" />
+      <entry key="S60" value="1.9978412151587193" />
+      <entry key="M2" value="2.001220987102778" />
+      <entry key="M5" value="6.277095138992512" />
+      <entry key="M10" value="67.5020463245511" />
+      <entry key="M15" value="175.72320022440735" />
+      <entry key="M30" value="489.6206088423968" />
+      <entry key="H1" value="841.6031525128111" />
+      <entry key="H2" value="1112.4631137777108" />
+      <entry key="H4" value="1281.7640222191583" />
+      <entry key="D1" value="1443.9874549872666" />
+      <entry key="W1" value="1473.9429673181903" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N82LspoSbd7wDQW4yMRXnhj793" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python tests.pytest in test_model.py.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/public/img&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/prettier&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/typescript/lib&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/ui/public/img" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="pytest in test_model.py" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="chargercoverage" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/src" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;$PROJECT_DIR$/src/chargercoverage/db/test_model.py&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python tests.pytest in test_model.py" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.10968.92" />
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="10da3178-2725-4835-ad17-1bdc19514347" name="Changes" comment="" />
+      <created>1796614320592</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796614320592</updated>
+      <workItem from="1796614321594" duration="7305000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/chargercoverage$pytest_in_test_model_py.coverage" NAME="pytest in test_model.py Coverage Results" MODIFIED="1796619627163" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+  </component>
+</project>

@@ -1,0 +1,20 @@
+services:
+  graphhopper:
+    build: .
+    restart: always
+    ports:
+      - "8989:8989"
+      - "8990:8990"
+    environment:
+      JAVA_OPTS: "-Xmx40g -XX:+UseZGC -XX:+ZGenerational"
+      GRAPHHOPPER_HOME: /opt/graphhopper
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://hostmachine:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_SERVICE_NAME: graphhopper
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment=dev,service.namespace=chargercoverage
+    volumes:
+      - /media/hdd1/docker-media/chargercoverage/osm:/opt/graphhopper/osm
+      - /media/hdd1/docker-media/chargercoverage/graphhopper/cache:/opt/graphhopper/cache
+      - ./custom_models:/opt/graphhopper/custom_models:ro
+    extra_hosts:
+      - "hostmachine:192.168.1.79"
