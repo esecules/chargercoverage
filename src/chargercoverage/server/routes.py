@@ -28,7 +28,7 @@ DEBUG_ENDPOINTS_ENABLED = os.environ.get(
 CACHE_HEADERS = (
     {"Cache-Control": "no-store"}
     if DEBUG_ENDPOINTS_ENABLED
-    else {"Cache-Control": "max-age=3600, public"}
+    else {"Cache-Control": "max-age=60, public"}
 )
 
 
