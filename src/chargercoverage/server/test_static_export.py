@@ -39,6 +39,7 @@ def test_export_routes(client, path, expected):
     assert response.text == expected
 
 
+@pytest.mark.postgres
 @pytest.mark.parametrize("page", ["reachability", "closest"])
 @pytest.mark.parametrize("network", ["Tesla", "A%20%26%20B"])
 def test_legacy_network_routes_serve_export_without_redirect(client, page, network):
@@ -50,6 +51,7 @@ def test_legacy_network_routes_serve_export_without_redirect(client, page, netwo
     assert client.head(path, follow_redirects=False).status_code == 200
 
 
+@pytest.mark.postgres
 def test_export_templates_are_rendered_for_dynamic_routes(tmp_path, monkeypatch):
     (tmp_path / "index.html").write_text(
         "{% for network in networks %}{{ network }} {% endfor %}"
@@ -86,6 +88,7 @@ def test_export_templates_are_rendered_for_dynamic_routes(tmp_path, monkeypatch)
         )
 
 
+@pytest.mark.postgres
 def test_legacy_network_route_with_missing_export_returns_404(tmp_path):
     (tmp_path / "index.html").write_text("export index")
     with TestClient(routes.create_app(tmp_path)) as client:

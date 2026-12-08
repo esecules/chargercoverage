@@ -37,3 +37,8 @@ where = ["src"]
 [tool.black]
 target-version = ["py312"]
 extend-exclude = '/(graphhopper_client|build)/'
+
+[tool.pytest.ini_options]
+markers = [
+    "postgres: requires a running PostgreSQL database",
+]

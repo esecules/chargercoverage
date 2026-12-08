@@ -27,12 +27,6 @@ from chargercoverage.data_pipeline.data_loader.graphhopper_client.services impor
     Spt_service,
 )
 
-FUEL_TYPE = "ELEC"
-FUEL_TYPE_RANGE = {"ELEC": 419}
-FUEL_TYPE_ISOCHRONES = {
-    "ELEC": [{"range": 0.5, "score": 1}, {"range": 0.35, "score": 2}]
-}
-
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
