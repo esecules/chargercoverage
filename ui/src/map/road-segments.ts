@@ -70,7 +70,7 @@ export function filterCarRoads(
 }
 
 export function roadLineWidth(tile: TileIndex): number {
-    const width = 50
+    const width = 50;
     const [latitude] = tileToLatLng([0.5, 0.5], tile);
     const metersPerPixel =
         (40075016.68557849 * Math.cos((latitude * Math.PI) / 180)) /
