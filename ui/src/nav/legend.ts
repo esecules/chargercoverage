@@ -20,28 +20,12 @@ export function mountLegend() {
             'Easily reachable on a round trip from a charger',
         ],
         [
-            [
-                '#f3e0f7',
-                '#e4c7f1',
-                '#d1afe8',
-                '#b998dd',
-                '#9f82ce',
-                '#826dba',
-                '#63589f',
-            ],
-            'Purple',
+            ['#ffd700'],
+            'Yellow',
             'Reachable on a round trip, but outside your ideal range',
         ],
         [
-            [
-                '#ffc6c4',
-                '#f4a3a8',
-                '#e38191',
-                '#cc607d',
-                '#ad466c',
-                '#8b3058',
-                '#672044',
-            ],
+            ['#ff0000'],
             'Red',
             'Reachable one-way only; you must charge elsewhere before returning',
         ],
@@ -73,12 +57,15 @@ export function mountLegend() {
         row.className = 'map-legend__row';
         const swatch = document.createElement('span');
         swatch.className = 'map-legend__swatch';
-        swatch.style.background = `linear-gradient(to right, ${color.join(', ')})`;
+        swatch.style.background =
+            color.length === 1
+                ? color[0]
+                : `linear-gradient(to right, ${color.join(', ')})`;
         row.append(swatch, `${name}: ${text}`);
         legend.append(row);
     }
     const credit = document.createElement('small');
-    credit.textContent = 'Color scales: Light = low, dark = high.';
+    credit.textContent = 'Green scale: Light = low, dark = high.';
     legend.append(credit);
     mapFooter().append(legend, restore);
 }

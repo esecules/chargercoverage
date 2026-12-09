@@ -5,20 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="10da3178-2725-4835-ad17-1bdc19514347" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ui/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/public/img/area_example.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/public/img/roads_example.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/public/logo_round.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/public/logo_square.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/src/map/data-layer-select.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/src/map/road-segments.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/tests/data-layer-select.test.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ui/tests/road-segments.test.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.github/workflows/workflow.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/workflow.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/ui/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/src/map/render-map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ui/src/map/render-map.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ui/tests/cell-menu.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/ui/tests/cell-menu.test.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/src/map/station-highlights.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/src/nav/legend.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ui/src/nav/legend.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/tests/station-highlights.test.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/ui/tsconfig.tsbuildinfo" beforeDir="false" afterPath="$PROJECT_DIR$/ui/tsconfig.tsbuildinfo" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -33,7 +25,7 @@
     </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="408" />
+    <option name="cachedIndexableFilesCount" value="428" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -47,59 +39,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000000073" />
-      <entry key="S5" value="1.0000089755074688" />
-      <entry key="S10" value="1.0067648401979088" />
-      <entry key="S30" value="3.747037371304197" />
-      <entry key="S60" value="16.89266466652372" />
-      <entry key="M2" value="40.045300927520884" />
-      <entry key="M5" value="68.32241818909972" />
-      <entry key="M10" value="81.79840580052573" />
-      <entry key="M15" value="87.10794938276875" />
-      <entry key="M30" value="108.68485325442077" />
-      <entry key="H1" value="246.14299340392512" />
-      <entry key="H2" value="643.3707437794026" />
-      <entry key="H4" value="1348.036639688647" />
-      <entry key="D1" value="3066.1804398580425" />
-      <entry key="W1" value="3603.5622768840494" />
+      <entry key="S2" value="1.0000000000000373" />
+      <entry key="S5" value="1.0000287948860649" />
+      <entry key="S10" value="1.029323570170268" />
+      <entry key="S30" value="5.044388186495134" />
+      <entry key="S60" value="21.23237070567378" />
+      <entry key="M2" value="60.127630233239486" />
+      <entry key="M5" value="146.04329734685598" />
+      <entry key="M10" value="220.8726640446876" />
+      <entry key="M15" value="265.70857548378524" />
+      <entry key="M30" value="346.96634678904593" />
+      <entry key="H1" value="486.2189587152327" />
+      <entry key="H2" value="846.3107822391951" />
+      <entry key="H4" value="1540.6339823007654" />
+      <entry key="D1" value="3394.5027858612552" />
+      <entry key="W1" value="4003.905216273552" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="8.324057164483347E-283" />
-      <entry key="S30" value="1.2751964349755957E-94" />
-      <entry key="S60" value="1.553837869120697E-47" />
-      <entry key="M2" value="5.534695333845916E-24" />
-      <entry key="M5" value="7.535217386154216E-10" />
-      <entry key="M10" value="3.880930649770383E-5" />
-      <entry key="M15" value="0.0014441322804653056" />
-      <entry key="M30" value="0.053839636521498827" />
-      <entry key="H1" value="0.34937426451932724" />
-      <entry key="H2" value="1.1950974129272711" />
-      <entry key="H4" value="2.9973871966447394" />
-      <entry key="D1" value="8.035279631230658" />
-      <entry key="W1" value="9.68861812566381" />
+      <entry key="S2" value="2.7379139303847784E-138" />
+      <entry key="S5" value="9.439911365435437E-56" />
+      <entry key="S10" value="3.0724438750668026E-28" />
+      <entry key="S30" value="6.747798730462676E-10" />
+      <entry key="S60" value="2.6036289764562482E-5" />
+      <entry key="M2" value="0.005517660968219835" />
+      <entry key="M5" value="0.20719418672701578" />
+      <entry key="M10" value="0.8561725720536004" />
+      <entry key="M15" value="1.4132545546228414" />
+      <entry key="M30" value="2.3774222934024185" />
+      <entry key="H1" value="3.249495150211979" />
+      <entry key="H2" value="4.3593819555534665" />
+      <entry key="H4" value="6.280112164793177" />
+      <entry key="D1" value="11.771005651913569" />
+      <entry key="W1" value="13.643907695432723" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.08838834764831845" />
-      <entry key="MS500" value="0.6155722066724582" />
-      <entry key="S2" value="0.8857675191024318" />
-      <entry key="S5" value="0.9526468736059925" />
-      <entry key="S10" value="0.9827483066224029" />
-      <entry key="S30" value="3.7307211592064977" />
-      <entry key="S60" value="16.863807560804354" />
-      <entry key="M2" value="40.012182405746685" />
-      <entry key="M5" value="68.29989676434508" />
-      <entry key="M10" value="81.78495536282956" />
-      <entry key="M15" value="87.09979674703466" />
-      <entry key="M30" value="108.73260715572577" />
-      <entry key="H1" value="246.4859922968026" />
-      <entry key="H2" value="644.5584540807243" />
-      <entry key="H4" value="1351.0269165651018" />
-      <entry key="D1" value="3074.2132390198544" />
-      <entry key="W1" value="3613.25048467813" />
+      <entry key="MS100" value="0.08304286338103196" />
+      <entry key="MS500" value="0.6079396415915486" />
+      <entry key="S2" value="0.883008970855556" />
+      <entry key="S5" value="0.951478781094463" />
+      <entry key="S10" value="1.0046513272274662" />
+      <entry key="S30" value="5.031784294182327" />
+      <entry key="S60" value="21.217304358922817" />
+      <entry key="M2" value="60.11264866946393" />
+      <entry key="M5" value="146.22456413908566" />
+      <entry key="M10" value="221.7050638336573" />
+      <entry key="M15" value="267.1012160152247" />
+      <entry key="M30" value="349.3290962884036" />
+      <entry key="H1" value="489.4575952629273" />
+      <entry key="H2" value="850.6607677519676" />
+      <entry key="H4" value="1546.9059391999035" />
+      <entry key="D1" value="3406.271010418694" />
+      <entry key="W1" value="4017.5486622913004" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -184,12 +176,24 @@
       <updated>1796614320592</updated>
       <workItem from="1796614321594" duration="7305000" />
       <workItem from="1796697994041" duration="1467000" />
-      <workItem from="1796764402184" duration="13951000" />
+      <workItem from="1796764402184" duration="17032000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/ui/src/map/render-map.ts</url>
+          <line>102</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/chargercoverage$pytest_in_test_model_py.coverage" NAME="pytest in test_model.py Coverage Results" MODIFIED="1796619627163" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
