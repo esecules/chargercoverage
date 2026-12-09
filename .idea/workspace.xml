@@ -5,9 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="10da3178-2725-4835-ad17-1bdc19514347" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/workflow.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/workflow.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/src/map/render-map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ui/src/map/render-map.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/src/map/station-highlights.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/src/nav/legend.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ui/src/nav/legend.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/tests/station-highlights.test.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui/tsconfig.tsbuildinfo" beforeDir="false" afterPath="$PROJECT_DIR$/ui/tsconfig.tsbuildinfo" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,10 +21,11 @@
   <component name="DatabaseLocalColorSettings">
     <colors>
       <entry key="7c420ad2-a7b2-46ed-bdd3-7eac7d49f899" value="" />
+      <entry key="eb75e443-c7ba-4e5e-9d57-fb593d96e58f" value="" />
     </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="211" />
+    <option name="cachedIndexableFilesCount" value="428" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -32,61 +37,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5617897268238234" />
-      <entry key="MS500" value="4.186043769351782" />
-      <entry key="S2" value="11.481801957507905" />
-      <entry key="S5" value="20.030870902283084" />
-      <entry key="S10" value="26.881252246975052" />
-      <entry key="S30" value="38.010808327259234" />
-      <entry key="S60" value="53.780486731880465" />
-      <entry key="M2" value="79.40805523933123" />
-      <entry key="M5" value="114.67560713039191" />
-      <entry key="M10" value="172.25054221634667" />
-      <entry key="M15" value="266.2672788114339" />
-      <entry key="M30" value="564.3253729863795" />
-      <entry key="H1" value="925.8549428147912" />
-      <entry key="H2" value="1216.672546363352" />
-      <entry key="H4" value="1402.7273278121525" />
-      <entry key="D1" value="1583.6420620153904" />
-      <entry key="W1" value="1617.3087909622475" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000373" />
+      <entry key="S5" value="1.0000287948860649" />
+      <entry key="S10" value="1.029323570170268" />
+      <entry key="S30" value="5.044388186495134" />
+      <entry key="S60" value="21.23237070567378" />
+      <entry key="M2" value="60.127630233239486" />
+      <entry key="M5" value="146.04329734685598" />
+      <entry key="M10" value="220.8726640446876" />
+      <entry key="M15" value="265.70857548378524" />
+      <entry key="M30" value="346.96634678904593" />
+      <entry key="H1" value="486.2189587152327" />
+      <entry key="H2" value="846.3107822391951" />
+      <entry key="H4" value="1540.6339823007654" />
+      <entry key="D1" value="3394.5027858612552" />
+      <entry key="W1" value="4003.905216273552" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="6.336548313513026E-196" />
-      <entry key="S10" value="4.269109138895568E-98" />
-      <entry key="S30" value="7.947003203448502E-33" />
-      <entry key="S60" value="1.847932035149416E-16" />
-      <entry key="M2" value="2.9665773946038565E-8" />
-      <entry key="M5" value="0.0025437020044900577" />
-      <entry key="M10" value="0.112649242860089" />
-      <entry key="M15" value="0.3987481377662533" />
-      <entry key="M30" value="1.4118186953398324" />
-      <entry key="H1" value="2.656810366962718" />
-      <entry key="H2" value="3.64470008129603" />
-      <entry key="H4" value="4.268890632357232" />
-      <entry key="D1" value="4.869982349452099" />
-      <entry key="W1" value="4.981215625656723" />
+      <entry key="S2" value="2.7379139303847784E-138" />
+      <entry key="S5" value="9.439911365435437E-56" />
+      <entry key="S10" value="3.0724438750668026E-28" />
+      <entry key="S30" value="6.747798730462676E-10" />
+      <entry key="S60" value="2.6036289764562482E-5" />
+      <entry key="M2" value="0.005517660968219835" />
+      <entry key="M5" value="0.20719418672701578" />
+      <entry key="M10" value="0.8561725720536004" />
+      <entry key="M15" value="1.4132545546228414" />
+      <entry key="M30" value="2.3774222934024185" />
+      <entry key="H1" value="3.249495150211979" />
+      <entry key="H2" value="4.3593819555534665" />
+      <entry key="H4" value="6.280112164793177" />
+      <entry key="D1" value="11.771005651913569" />
+      <entry key="W1" value="13.643907695432723" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0623438059144945" />
-      <entry key="MS500" value="3.9262521574998743" />
-      <entry key="S2" value="11.309095227054096" />
-      <entry key="S5" value="19.898579991964734" />
-      <entry key="S10" value="26.754251427984943" />
-      <entry key="S30" value="37.91691586565131" />
-      <entry key="S60" value="53.70915224089339" />
-      <entry key="M2" value="79.35488659811334" />
-      <entry key="M5" value="114.64779573406882" />
-      <entry key="M10" value="172.3431416454527" />
-      <entry key="M15" value="266.6481413877768" />
-      <entry key="M30" value="565.7212162053074" />
-      <entry key="H1" value="928.4994979928899" />
-      <entry key="H2" value="1220.309399401001" />
-      <entry key="H4" value="1406.9917443425584" />
-      <entry key="D1" value="1588.5112093954808" />
-      <entry key="W1" value="1622.2898849321464" />
+      <entry key="MS100" value="0.08304286338103196" />
+      <entry key="MS500" value="0.6079396415915486" />
+      <entry key="S2" value="0.883008970855556" />
+      <entry key="S5" value="0.951478781094463" />
+      <entry key="S10" value="1.0046513272274662" />
+      <entry key="S30" value="5.031784294182327" />
+      <entry key="S60" value="21.217304358922817" />
+      <entry key="M2" value="60.11264866946393" />
+      <entry key="M5" value="146.22456413908566" />
+      <entry key="M10" value="221.7050638336573" />
+      <entry key="M15" value="267.1012160152247" />
+      <entry key="M30" value="349.3290962884036" />
+      <entry key="H1" value="489.4575952629273" />
+      <entry key="H2" value="850.6607677519676" />
+      <entry key="H4" value="1546.9059391999035" />
+      <entry key="D1" value="3406.271010418694" />
+      <entry key="W1" value="4017.5486622913004" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -98,29 +103,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python tests.pytest in test_model.py.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/public/img&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/prettier&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/typescript/lib&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.pytest in test_model.py.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
+    "last_opened_file_path": "/home/esecules/PycharmProjects/chargercoverage/ui/public",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/prettier",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "ts.external.directory.path": "/home/esecules/PycharmProjects/chargercoverage/ui/node_modules/typescript/lib"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/ui/public/img" />
+      <recent name="$PROJECT_DIR$/ui/public" />
     </key>
   </component>
   <component name="RunManager">
@@ -167,11 +176,24 @@
       <updated>1796614320592</updated>
       <workItem from="1796614321594" duration="7305000" />
       <workItem from="1796697994041" duration="1467000" />
+      <workItem from="1796764402184" duration="17032000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/ui/src/map/render-map.ts</url>
+          <line>102</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/chargercoverage$pytest_in_test_model_py.coverage" NAME="pytest in test_model.py Coverage Results" MODIFIED="1796619627163" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />

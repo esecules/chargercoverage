@@ -5,11 +5,11 @@ import {
     type PickingInfo,
     WebMercatorViewport,
 } from '@deck.gl/core';
-import {H3HexagonLayer} from '@deck.gl/geo-layers';
-import {IconLayer} from '@deck.gl/layers';
+import {H3HexagonLayer, MVTLayer} from '@deck.gl/geo-layers';
+import {ArcLayer, IconLayer} from '@deck.gl/layers';
 import {BasemapLayer} from '@deck.gl-community/basemap-layers';
 import {colorContinuous} from '@deck.gl/carto';
-import {cellToLatLng} from 'h3-js';
+import {cellToLatLng, getResolution, latLngToCell} from 'h3-js';
 import type {ReachabilityCell} from '../types/reachability';
 import type {StationDensityCell} from '../types/stations';
 import {createGeocodingSearch, type GeocodingResult} from './geocoding-search';
@@ -18,19 +18,32 @@ import {mapFooter} from '../nav/map-footer';
 import {mountMapAttribution} from './attribution';
 import {displayDistance} from '../tools/localization';
 import {createBasemapSelect} from './basemap-select';
+import {createDataLayerSelect} from './data-layer-select';
+import {bindLayerPickerDismissal} from './layer-picker-dismissal';
 import {cellMenuOptions} from './cell-menu';
+import type {Feature, Geometry} from 'geojson';
+import {
+    filterCarRoads,
+    roadLineWidth,
+    splitRoadFeatures,
+} from './road-segments';
 
 const INITIAL_VIEW_STATE = {
     latitude: 42.8,
     longitude: -96.45,
-    zoom: 3,
+    zoom: 4,
     bearing: 0,
-    pitch: 30,
+    pitch: 0,
 };
 const SEARCH_MAX_ZOOM = 8;
 
 type MapMode = 'reachability' | 'stations';
 type ReachabilityColorBy = 'sum_return' | 'min';
+
+const RED: Color = [247, 79, 60];
+const YELLOW: Color = [247, 236, 60];
+
+const GREEN_SCALE = 'Emrld';
 
 function createReachabilityLayer(
     data: string,
@@ -39,7 +52,7 @@ function createReachabilityLayer(
     idealRangeKm: number,
     colorBy: ReachabilityColorBy,
     highlightStations: boolean,
-    onDataLoad: () => void,
+    onDataLoad: (data: ReachabilityCell[]) => void,
     onError: (error: Error) => void,
 ) {
     const colorScaleGreen = colorContinuous<ReachabilityCell>({
@@ -51,31 +64,7 @@ function createReachabilityLayer(
             }
         },
         domain: [0, maxDomain],
-        colors: 'Emrld',
-        nullColor: [204, 204, 204],
-    });
-    const colorScaleOrange = colorContinuous<ReachabilityCell>({
-        attr: (d: ReachabilityCell) => {
-            if (d.sum_return > maxDomain) {
-                return maxDomain;
-            } else {
-                return d.sum_return;
-            }
-        },
-        domain: [0, maxDomain],
-        colors: 'Purp',
-        nullColor: [204, 204, 204],
-    });
-    const colorScaleRed = colorContinuous<ReachabilityCell>({
-        attr: (d: ReachabilityCell) => {
-            if (d.sum_return > maxDomain) {
-                return maxDomain;
-            } else {
-                return d.sum_return;
-            }
-        },
-        domain: [0, maxDomain],
-        colors: 'Burg',
+        colors: GREEN_SCALE,
         nullColor: [204, 204, 204],
     });
     const minDistanceDomain = radiusKm * 1000;
@@ -84,25 +73,13 @@ function createReachabilityLayer(
     const minDistanceColorScaleGreen = colorContinuous<ReachabilityCell>({
         attr: minDistanceAttr,
         domain: [minDistanceDomain, 0],
-        colors: 'Emrld',
-        nullColor: [204, 204, 204],
-    });
-    const minDistanceColorScaleOrange = colorContinuous<ReachabilityCell>({
-        attr: minDistanceAttr,
-        domain: [minDistanceDomain, 0],
-        colors: 'Purp',
-        nullColor: [204, 204, 204],
-    });
-    const minDistanceColorScaleRed = colorContinuous<ReachabilityCell>({
-        attr: minDistanceAttr,
-        domain: [minDistanceDomain, 0],
-        colors: 'Burg',
+        colors: GREEN_SCALE,
         nullColor: [204, 204, 204],
     });
     return new H3HexagonLayer<ReachabilityCell>({
         id: 'reachability_h3',
         data,
-        onDataLoad,
+        onDataLoad: (loaded) => onDataLoad(loaded as ReachabilityCell[]),
         onError,
         getHexagon: (d: ReachabilityCell) => d.cell,
         getElevation: (d) => {
@@ -115,22 +92,15 @@ function createReachabilityLayer(
             const closeThresholdM = idealRangeKm * 1000;
             const midThresholdM = radiusKm * 1000 * 0.5;
             if (d.sum > 0) {
-                if (colorBy === 'min') {
-                    if (d.min < closeThresholdM) {
-                        returnColor = minDistanceColorScaleGreen(d, info);
-                    } else if (d.min < midThresholdM) {
-                        returnColor = minDistanceColorScaleOrange(d, info);
-                    } else {
-                        returnColor = minDistanceColorScaleRed(d, info);
-                    }
+                if (d.min < closeThresholdM) {
+                    returnColor =
+                        colorBy === 'min'
+                            ? minDistanceColorScaleGreen(d, info)
+                            : colorScaleGreen(d, info);
+                } else if (d.min < midThresholdM) {
+                    returnColor = YELLOW;
                 } else {
-                    if (d.min < closeThresholdM) {
-                        returnColor = colorScaleGreen(d, info);
-                    } else if (d.min < midThresholdM) {
-                        returnColor = colorScaleOrange(d, info);
-                    } else {
-                        returnColor = colorScaleRed(d, info);
-                    }
+                    returnColor = RED;
                 }
             }
             if (highlightStations && d.min === 0) {
@@ -154,10 +124,12 @@ function createReachabilityLayer(
     });
 }
 
-let pinIconUrl: string | null = null;
+const pinIconUrls = new Map<string, string>();
 
-function createPinIconUrl() {
-    if (pinIconUrl) return pinIconUrl;
+function createPinIconUrl(color: Color = [37, 99, 235]) {
+    const key = color.slice(0, 3).join(',');
+    const cached = pinIconUrls.get(key);
+    if (cached) return cached;
 
     const canvas = document.createElement('canvas');
     canvas.width = 48;
@@ -172,7 +144,7 @@ function createPinIconUrl() {
     context.bezierCurveTo(24, 70, 46, 39, 46, 24);
     context.bezierCurveTo(46, 11.8, 36.2, 2, 24, 2);
     context.closePath();
-    context.fillStyle = '#2563eb';
+    context.fillStyle = `rgb(${key})`;
     context.fill();
     context.lineWidth = 3;
     context.strokeStyle = '#fff';
@@ -183,15 +155,16 @@ function createPinIconUrl() {
     context.fillStyle = '#fff';
     context.fill();
 
-    pinIconUrl = canvas.toDataURL('image/png');
-    return pinIconUrl;
+    const url = canvas.toDataURL('image/png');
+    pinIconUrls.set(key, url);
+    return url;
 }
 
 function createStationDensityLayer(
     data: string,
     radiusKm: number,
     idealRangeKm: number,
-    onDataLoad: () => void,
+    onDataLoad: (data: StationDensityCell[]) => void,
     onError: (error: Error) => void,
 ) {
     const maxDomain = 20;
@@ -204,7 +177,7 @@ function createStationDensityLayer(
             }
         },
         domain: [0, maxDomain],
-        colors: 'Emrld',
+        colors: GREEN_SCALE,
         nullColor: [204, 204, 204],
     });
     const colorScaleRed = colorContinuous<StationDensityCell>({
@@ -236,7 +209,7 @@ function createStationDensityLayer(
     return new H3HexagonLayer<StationDensityCell>({
         id: 'station_density_h3',
         data,
-        onDataLoad,
+        onDataLoad: (loaded) => onDataLoad(loaded as StationDensityCell[]),
         onError,
         getHexagon: (d: StationDensityCell) => d.station_cell,
         getFillColor: (d, info) => {
@@ -280,6 +253,82 @@ function createTargetPinLayer(targetCell: string | null) {
     });
 }
 
+export function createStationLayers(
+    data: StationDensityCell[],
+    targetCell: string | null,
+    radiusKm: number | null,
+    idealRangeKm: number | null,
+) {
+    if (!targetCell) return [];
+    const [targetLat, targetLng] = cellToLatLng(targetCell);
+    const minDistanceDomain = (radiusKm ?? 0) * 1000;
+    const green = colorContinuous<StationDensityCell>({
+        attr: (d) => Math.min(d.min, minDistanceDomain),
+        domain: [minDistanceDomain, 0],
+        colors: GREEN_SCALE,
+        nullColor: [204, 204, 204],
+    });
+    const stations = data
+        .filter((cell) => cell.count > 0)
+        .map((cell) => {
+            const [lat, lng] = cellToLatLng(cell.station_cell);
+            return {...cell, position: [lng, lat] as [number, number]};
+        });
+    const stationColor = (station: StationDensityCell): Color => {
+        if (
+            radiusKm == null ||
+            idealRangeKm == null ||
+            !Number.isFinite(station.min) ||
+            station.min < 0
+        ) {
+            return [204, 204, 204];
+        }
+        if (station.min < idealRangeKm * 1000) {
+            const result = green(station, {
+                index: 0,
+                data: [],
+                target: [],
+            } as never);
+            return [result[0], result[1], result[2], result[3] ?? 255];
+        }
+        return station.min < radiusKm * 500 ? YELLOW : RED;
+    };
+    return [
+        new ArcLayer({
+            id: 'station_arcs',
+            data: stations,
+            getSourcePosition: (d) => d.position,
+            getTargetPosition: () => [targetLng, targetLat],
+            getSourceColor: stationColor,
+            getTargetColor: stationColor,
+            updateTriggers: {
+                getSourceColor: [radiusKm, idealRangeKm],
+                getTargetColor: [radiusKm, idealRangeKm],
+            },
+            getWidth: 2,
+            widthUnits: 'pixels',
+            greatCircle: true,
+            parameters: {depthCompare: 'always', depthWriteEnabled: false},
+        }),
+        new IconLayer({
+            id: 'station_pins',
+            data: stations,
+            getIcon: (d) => ({
+                url: createPinIconUrl(stationColor(d)),
+                width: 48,
+                height: 72,
+                anchorY: 72,
+            }),
+            getPosition: (d) => d.position,
+            getSize: 30,
+            sizeUnits: 'pixels',
+            pickable: true,
+            updateTriggers: {getIcon: [radiusKm, idealRangeKm]},
+            parameters: {depthCompare: 'always', depthWriteEnabled: false},
+        }),
+    ];
+}
+
 function createSearchPinLayer(position: [number, number] | null) {
     if (!position) return null;
     return new IconLayer({
@@ -314,6 +363,133 @@ function isReachabilityCell(
     return 'cell' in object && 'sum_return' in object;
 }
 
+function h3HexLayer(
+    nextDataFile: string | null,
+    mode: 'reachability' | 'stations',
+    currentRadiusKm: number | null,
+    currentIdealRangeKm: number | null,
+    onDataLoad: (data: (ReachabilityCell | StationDensityCell)[]) => void,
+    handleLoadError: (error: Error) => void,
+    currentMaxDomain: number,
+    colorBy: 'sum_return' | 'min',
+    highlightStations: boolean,
+) {
+    return nextDataFile
+        ? mode === 'stations'
+            ? currentRadiusKm != null && currentIdealRangeKm != null
+                ? createStationDensityLayer(
+                      nextDataFile,
+                      currentRadiusKm,
+                      currentIdealRangeKm,
+                      onDataLoad,
+                      handleLoadError,
+                  )
+                : null
+            : currentRadiusKm != null && currentIdealRangeKm != null
+              ? createReachabilityLayer(
+                    nextDataFile,
+                    currentMaxDomain,
+                    currentRadiusKm,
+                    currentIdealRangeKm,
+                    colorBy,
+                    highlightStations,
+                    onDataLoad,
+                    handleLoadError,
+                )
+              : null
+        : null;
+}
+
+type MVTPropertiesType = {
+    name?: string;
+    rank: number;
+    layerName: string;
+    class: string;
+    h3Cell?: string;
+};
+
+const splitTileCache = new WeakMap<
+    object,
+    Map<number | undefined, Feature<Geometry | null>[]>
+>();
+
+class ColoredRoadMVTLayer extends MVTLayer<MVTPropertiesType> {
+    renderSubLayers(
+        props: Parameters<MVTLayer<MVTPropertiesType>['renderSubLayers']>[0],
+    ) {
+        const resolution = this.props.updateTriggers?.getLineColor?.[0] as
+            number | undefined;
+        if (Array.isArray(props.data)) {
+            const features = props.data as unknown as Feature<
+                Geometry,
+                MVTPropertiesType
+            >[];
+            let cached = splitTileCache.get(features);
+            if (!cached) {
+                cached = new Map();
+                splitTileCache.set(features, cached);
+            }
+            let split = cached.get(resolution);
+            if (!split) {
+                const roads = filterCarRoads(features);
+                split =
+                    resolution == null
+                        ? roads
+                        : splitRoadFeatures(
+                              roads,
+                              props.tile.index,
+                              resolution,
+                          );
+                cached.set(resolution, split);
+            }
+            props = {...props, data: split as unknown as typeof props.data};
+        }
+        const tile = props.tile.index;
+        const roadProps = {
+            ...props,
+            getLineWidth: () => roadLineWidth(tile),
+        };
+        return super.renderSubLayers(roadProps);
+    }
+}
+
+function createMvtLayer(
+    cells: Map<string, ReachabilityCell | StationDensityCell>,
+    color: (cell: ReachabilityCell | StationDensityCell) => Color,
+    resolution: number | undefined,
+    colorTriggers: unknown[],
+) {
+    return new ColoredRoadMVTLayer({
+        id: 'MVTLayer',
+        data: 'https://tiles.openfreemap.org/planet',
+        minZoom: 0,
+        maxZoom: 11,
+        binary: false,
+        getFillColor: [240, 240, 240, 0],
+        getLineColor: (f: Feature<Geometry, MVTPropertiesType>) => {
+            let roadColor: Color;
+            if (f.properties.h3Cell) {
+                const cell =
+                    f.properties.h3Cell && cells.get(f.properties.h3Cell);
+                roadColor = cell ? color(cell) : [204, 204, 204];
+            } else {
+                roadColor = [192, 192, 192];
+            }
+            return [
+                Math.round(roadColor[0] * 0.8),
+                Math.round(roadColor[1] * 0.8),
+                Math.round(roadColor[2] * 0.8),
+                roadColor[3] ?? 255,
+            ];
+        },
+        updateTriggers: {getLineColor: [resolution, cells, ...colorTriggers]},
+        getPointRadius: 2,
+        pointRadiusUnits: 'pixels',
+        stroked: false,
+        pickable: false,
+    });
+}
+
 export function renderMap(
     stationsUrlForCell: (cell: string, radiusKm: number) => string,
     colorBy: ReachabilityColorBy,
@@ -335,6 +511,10 @@ export function renderMap(
     let currentDataFile: string | null = null;
     let currentRadiusKm: number | null = null;
     let overlayDataFile: string | null = null;
+    let stationData: StationDensityCell[] = [];
+    let stationRequest = 0;
+    let singleStationCell: string | null = null;
+    const dataLayers = {area: true, roads: true};
     let currentMaxDomain = 70;
     let currentIdealRangeKm: number | null = null;
     let mode: MapMode = 'reachability';
@@ -342,6 +522,8 @@ export function renderMap(
     let searchPin: GeocodingResult | null = null;
     let highlightStations = true;
     let basemapStyle = 'street';
+    let loadedDataFile: string | null = null;
+    let cells = new Map<string, ReachabilityCell | StationDensityCell>();
 
     const showLoading = () => {
         loadingOverlay.hidden = false;
@@ -367,32 +549,69 @@ export function renderMap(
     };
     const activeDataFile = () => overlayDataFile ?? currentDataFile;
     const createLayers = (nextDataFile: string | null) => {
+        if (loadedDataFile !== nextDataFile) {
+            loadedDataFile = nextDataFile;
+            cells = new Map();
+        }
+        const h3Layer = h3HexLayer(
+            nextDataFile,
+            'reachability',
+            currentRadiusKm,
+            currentIdealRangeKm,
+            (data) => {
+                if (activeDataFile() !== nextDataFile) return;
+                cells = new Map(
+                    data.map((cell) => [
+                        isReachabilityCell(cell)
+                            ? cell.cell
+                            : cell.station_cell,
+                        cell,
+                    ]),
+                );
+                hideLoading();
+                deck.setProps({layers: createLayers(nextDataFile)});
+            },
+            handleLoadError,
+            currentMaxDomain,
+            colorBy,
+            highlightStations,
+        );
+        const accessor = h3Layer?.props.getFillColor;
+        const color = (cell: ReachabilityCell | StationDensityCell): Color =>
+            typeof accessor === 'function'
+                ? (
+                      accessor as (
+                          d: ReachabilityCell | StationDensityCell,
+                          info: never,
+                      ) => Color
+                  )(cell, {index: 0, data: [], target: []} as never)
+                : [204, 204, 204];
+        const firstCell = cells.keys().next().value;
+        const colorTriggers = [
+            currentMaxDomain,
+            currentRadiusKm,
+            currentIdealRangeKm,
+            colorBy,
+            highlightStations,
+            mode,
+        ];
         const layers = [
             baseMapLayer(basemapStyle),
-            nextDataFile
-                ? mode === 'stations'
-                    ? currentRadiusKm != null && currentIdealRangeKm != null
-                        ? createStationDensityLayer(
-                              nextDataFile,
-                              currentRadiusKm,
-                              currentIdealRangeKm,
-                              hideLoading,
-                              handleLoadError,
-                          )
-                        : null
-                    : currentRadiusKm != null && currentIdealRangeKm != null
-                      ? createReachabilityLayer(
-                            nextDataFile,
-                            currentMaxDomain,
-                            currentRadiusKm,
-                            currentIdealRangeKm,
-                            colorBy,
-                            highlightStations,
-                            hideLoading,
-                            handleLoadError,
-                        )
-                      : null
+            h3Layer?.clone({visible: dataLayers.area}),
+            dataLayers.roads
+                ? createMvtLayer(
+                      cells,
+                      color,
+                      firstCell ? getResolution(firstCell) : undefined,
+                      colorTriggers,
+                  )
                 : null,
+            ...createStationLayers(
+                stationData,
+                targetCell,
+                currentRadiusKm,
+                currentIdealRangeKm,
+            ),
             createTargetPinLayer(mode === 'stations' ? targetCell : null),
             createSearchPinLayer(searchPin?.center ?? null),
         ];
@@ -431,9 +650,7 @@ export function renderMap(
         onSearchPin: boolean,
     ) => {
         const selectedCell =
-            mode === 'reachability' &&
-            info?.object &&
-            isReachabilityCell(info.object)
+            info?.object && isReachabilityCell(info.object)
                 ? info.object
                 : null;
         const options = cellMenuOptions(
@@ -571,8 +788,10 @@ export function renderMap(
         mode = 'reachability';
         overlayDataFile = null;
         targetCell = null;
+        stationData = [];
+        stationRequest++;
+        singleStationCell = null;
         closeButton.hidden = true;
-        showLoading();
         deck.setProps({layers: createLayers(currentDataFile)});
     };
 
@@ -580,18 +799,41 @@ export function renderMap(
         console.log('showStationOverlay', cell);
         if (currentRadiusKm == null) return;
         mode = 'stations';
+        singleStationCell = null;
         targetCell = cell;
-        overlayDataFile = stationsUrlForCell(cell, currentRadiusKm);
+        overlayDataFile = null;
+        stationData = [];
+        const request = ++stationRequest;
+        fetch(stationsUrlForCell(cell, currentRadiusKm))
+            .then((response) => {
+                if (!response.ok)
+                    throw new Error(
+                        `Failed to load stations: ${response.status}`,
+                    );
+                return response.json() as Promise<StationDensityCell[]>;
+            })
+            .then((data) => {
+                if (request !== stationRequest) return;
+                stationData = data;
+                hideLoading();
+                deck.setProps({layers: createLayers(activeDataFile())});
+            })
+            .catch((error: Error) => {
+                if (request === stationRequest) handleLoadError(error);
+            });
         closeButton.hidden = false;
         hideContextMenu();
         showLoading();
-        deck.setProps({layers: createLayers(overlayDataFile)});
+        deck.setProps({layers: createLayers(activeDataFile())});
     };
 
     const showSingleStationReachability = (cell: string) => {
         if (currentRadiusKm == null || !stationReachabilityUrl) return;
         mode = 'reachability';
         targetCell = null;
+        stationData = [];
+        stationRequest++;
+        singleStationCell = cell;
         overlayDataFile = stationReachabilityUrl(cell, currentRadiusKm);
         closeButton.hidden = false;
         hideContextMenu();
@@ -621,6 +863,25 @@ export function renderMap(
         const canvasEl = deck.getCanvas();
         if (!canvasEl) return null;
         const rect = canvasEl.getBoundingClientRect();
+        if (!dataLayers.area && dataLayers.roads) {
+            const viewport = deck.getViewports()[0];
+            const firstCell = cells.keys().next().value;
+            if (!viewport || !firstCell) return null;
+            const [lng, lat] = viewport.unproject([
+                clientX - rect.left,
+                clientY - rect.top,
+            ]);
+            if (lat < -90 || lat > 90) return null;
+            const object = cells.get(
+                latLngToCell(lat, lng, getResolution(firstCell)),
+            );
+            return object
+                ? ({object} as PickingInfo<
+                      ReachabilityCell | StationDensityCell
+                  >)
+                : null;
+        }
+        if (!dataLayers.area) return null;
         return deck.pickObject({
             x: clientX - rect.left,
             y: clientY - rect.top,
@@ -782,7 +1043,11 @@ export function renderMap(
         deck.setProps({layers: createLayers(activeDataFile())});
     });
     highlightLabel.append(highlightCheckbox, 'Highlight charging stations');
-    layersBody.append(basemapLabel, highlightLabel);
+    const dataLayerFieldset = createDataLayerSelect((layer, checked) => {
+        dataLayers[layer] = checked;
+        deck.setProps({layers: createLayers(activeDataFile())});
+    });
+    layersBody.append(basemapLabel, dataLayerFieldset, highlightLabel);
     const layersPanel = registerControlPanel(() => setLayersOpen(false));
     const setLayersOpen = (isOpen: boolean) => {
         if (isOpen) layersPanel.open();
@@ -792,6 +1057,13 @@ export function renderMap(
     };
     layersToggle.addEventListener('click', () =>
         setLayersOpen(layersBody.hidden === true),
+    );
+    bindLayerPickerDismissal(
+        document,
+        layersTab,
+        () => !layersBody.hidden,
+        () => setLayersOpen(false),
+        () => layersToggle.focus(),
     );
     layersTab.append(layersToggle, layersBody);
 
@@ -846,13 +1118,17 @@ export function renderMap(
             currentRadiusKm = radiusKm;
             if (mode === 'stations') {
                 if (!targetCell) return;
-                overlayDataFile = stationsUrlForCell(targetCell, radiusKm);
-                showLoading();
-                deck.setProps({layers: createLayers(overlayDataFile)});
+                showStationOverlay(targetCell);
                 return;
             }
+            if (singleStationCell && stationReachabilityUrl) {
+                overlayDataFile = stationReachabilityUrl(
+                    singleStationCell,
+                    radiusKm,
+                );
+            }
             showLoading();
-            deck.setProps({layers: createLayers(currentDataFile)});
+            deck.setProps({layers: createLayers(activeDataFile())});
         },
         setMaxDomain: (nextMaxDomain: number) => {
             currentMaxDomain = nextMaxDomain;

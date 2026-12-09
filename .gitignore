@@ -16,3 +16,4 @@ cache_dir/
 /ui/.next/
 /ui/out/
 /ui/next-env.d.ts
+/.idea
