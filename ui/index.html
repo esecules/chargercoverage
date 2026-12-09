@@ -70,7 +70,7 @@
                             class="flex items-center gap-3 text-lg font-bold tracking-tight text-slate-900 no-underline"
                             ><img
                                 src="/logo_round.png"
-                                alt=""
+                                alt="Charger Coverage logo"
                                 width="40"
                                 height="40"
                             />Charger Coverage</a
@@ -168,7 +168,7 @@
                         Maps
                     </h2>
                     <p class="mb-8 max-w-2xl leading-relaxed text-slate-600">
-                        Explore the charging network from two perspectives.
+                        Explore the charging network from multiple perspectives.
                     </p>
                     <div class="grid gap-6 md:grid-cols-2">
                         <article
@@ -180,7 +180,7 @@
                                 aria-hidden="true"
                                 ><img
                                     src="/img/reachability_map.jpg"
-                                    alt=""
+                                    alt="Map of EV charging network reachability"
                                     class="block aspect-video w-full object-cover"
                                     loading="lazy"
                             /></a>
@@ -223,7 +223,7 @@
                                 aria-hidden="true"
                                 ><img
                                     src="/img/closest_charging_map.jpg"
-                                    alt=""
+                                    alt="Map of distance to the nearest EV charging station"
                                     class="block aspect-video w-full object-cover"
                                     loading="lazy"
                             /></a>
@@ -251,6 +251,55 @@
                                 </p>
                             </div>
                         </article>
+                        <article
+                            class="overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm"
+                        >
+                            <a href="/reachability.html?area=false&roads=true&highlightStations=false" tabindex="-1" aria-hidden="true"><img
+                                src="/img/roads.jpg"
+                                alt="Charging coverage along roads in the western United States and Canada"
+                                class="block aspect-video w-full object-cover"
+                                loading="lazy"
+                            /></a>
+                            <div class="p-6 sm:p-8">
+                                <p
+                                    class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-700"
+                                >
+                                    Data layers
+                                </p>
+                                <h3 class="mb-3 mt-2 text-2xl font-bold">
+                                    <a href="/reachability.html?area=false&roads=true&highlightStations=false" class="text-slate-900 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Roads view →</a>
+                                </h3>
+                                <p class="mb-0 leading-relaxed text-slate-600">
+                                    The roads data layer can be combined with the covearge area layer or
+                                    shown on its own. It can be colored by reachability or closest
+                                    closest charging station.
+                                </p>
+                            </div>
+                        </article>
+                        <article
+                            class="overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm"
+                        >
+                            <a href="/reachability.html?basemap=dark&highlightStations=false" tabindex="-1" aria-hidden="true"><img
+                                src="/img/dark_mode.jpg"
+                                alt="Charging coverage on a dark map of the southeastern United States"
+                                class="block aspect-video w-full object-cover"
+                                loading="lazy"
+                            /></a>
+                            <div class="p-6 sm:p-8">
+                                <p
+                                    class="m-0 text-xs font-bold uppercase tracking-widest text-emerald-700"
+                                >
+                                    Base maps
+                                </p>
+                                <h3 class="mb-3 mt-2 text-2xl font-bold">
+                                    <a href="/reachability.html?basemap=dark&highlightStations=false" class="text-slate-900 no-underline hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Dark mode →</a>
+                                </h3>
+                                <p class="mb-0 leading-relaxed text-slate-600">
+                                    Choose the dark base map for another way to
+                                    explore charging coverage with better contrast.
+                                </p>
+                            </div>
+                        </article>
                     </div>
                 </section>
                 <section class="bg-white">
@@ -267,7 +316,7 @@
                                 chargers that reach your chosen cell.
                             </p>
                             <p class="leading-relaxed text-slate-600">
-                                The maps have green, purple and red areas
+                                The maps have green, yellow and red areas
                                 representing different levels of coverage:
                             </p>
                             <ul
@@ -281,8 +330,8 @@
                                     range.
                                 </li>
                                 <li>
-                                    <strong class="text-purple-700"
-                                        >Purple:</strong
+                                    <strong class="text-yellow-700"
+                                        >Yellow:</strong
                                     >
                                     a round trip beyond your ideal range.
                                 </li>

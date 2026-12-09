@@ -19,6 +19,7 @@ import {mountMapAttribution} from './attribution';
 import {displayDistance} from '../tools/localization';
 import {createBasemapSelect} from './basemap-select';
 import {createDataLayerSelect} from './data-layer-select';
+import {readLayerPreferences, saveLayerPreference} from './layer-preferences';
 import {bindLayerPickerDismissal} from './layer-picker-dismissal';
 import {cellMenuOptions} from './cell-menu';
 import type {Feature, Geometry} from 'geojson';
@@ -514,14 +515,23 @@ export function renderMap(
     let stationData: StationDensityCell[] = [];
     let stationRequest = 0;
     let singleStationCell: string | null = null;
-    const dataLayers = {area: true, roads: true};
+    const preferences = readLayerPreferences(window.location.search, document.cookie);
+    const dataLayers = {area: preferences.area, roads: preferences.roads};
+    const initialUrl = new URL(window.location.href);
+    for (const key of ['basemap', 'area', 'roads', 'highlightStations'] as const) {
+        if (initialUrl.searchParams.has(key)) {
+            saveLayerPreference(key, String(preferences[key]));
+            initialUrl.searchParams.delete(key);
+        }
+    }
+    window.history.replaceState(window.history.state, '', initialUrl);
     let currentMaxDomain = 70;
     let currentIdealRangeKm: number | null = null;
     let mode: MapMode = 'reachability';
     let targetCell: string | null = null;
     let searchPin: GeocodingResult | null = null;
-    let highlightStations = true;
-    let basemapStyle = 'street';
+    let highlightStations = preferences.highlightStations;
+    let basemapStyle = preferences.basemap;
     let loadedDataFile: string | null = null;
     let cells = new Map<string, ReachabilityCell | StationDensityCell>();
 
@@ -1032,21 +1042,24 @@ export function renderMap(
     layersBody.hidden = true;
     const basemapLabel = createBasemapSelect((style) => {
         basemapStyle = style;
+        saveLayerPreference('basemap', style);
         deck.setProps({layers: createLayers(activeDataFile())});
-    });
+    }, basemapStyle);
     const highlightLabel = document.createElement('label');
     const highlightCheckbox = document.createElement('input');
     highlightCheckbox.type = 'checkbox';
     highlightCheckbox.checked = highlightStations;
     highlightCheckbox.addEventListener('change', () => {
         highlightStations = highlightCheckbox.checked;
+        saveLayerPreference('highlightStations', String(highlightStations));
         deck.setProps({layers: createLayers(activeDataFile())});
     });
     highlightLabel.append(highlightCheckbox, 'Highlight charging stations');
     const dataLayerFieldset = createDataLayerSelect((layer, checked) => {
         dataLayers[layer] = checked;
+        saveLayerPreference(layer, String(checked));
         deck.setProps({layers: createLayers(activeDataFile())});
-    });
+    }, dataLayers);
     layersBody.append(basemapLabel, dataLayerFieldset, highlightLabel);
     const layersPanel = registerControlPanel(() => setLayersOpen(false));
     const setLayersOpen = (isOpen: boolean) => {

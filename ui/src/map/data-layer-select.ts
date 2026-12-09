@@ -2,6 +2,7 @@ export type DataLayer = 'area' | 'roads';
 
 export function createDataLayerSelect(
     onChange: (layer: DataLayer, checked: boolean) => void,
+    initialLayers: Record<DataLayer, boolean> = {area: true, roads: false},
 ) {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'basemap-picker';
@@ -16,10 +17,10 @@ export function createDataLayerSelect(
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.value = layer;
-        input.checked = layer === 'area';
+        input.checked = initialLayers[layer];
         input.addEventListener('change', () => onChange(layer, input.checked));
         const image = document.createElement('img');
-        image.src = `/img/${layer}_example.png`;
+        image.src = `/img/${layer}_example.jpg`;
         image.alt = '';
         const text = document.createElement('span');
         text.textContent = layer === 'area' ? 'Area' : 'Roads';

@@ -358,7 +358,7 @@ def run_readonly_query(query: str) -> list[dict]:
     """Run a freeform query in a read-only transaction; must return 'h3' and 'weight' columns."""
     params = config()
     with psycopg.connect(**params) as conn:
-        conn.set_session(readonly=True, autocommit=False)
+        conn.readonly = True
         with conn.cursor() as cur:
             cur.execute(query)
             cols = [d[0] for d in cur.description or []]

@@ -1,4 +1,4 @@
-export function createBasemapSelect(onChange: (style: string) => void) {
+export function createBasemapSelect(onChange: (style: string) => void, initialStyle = 'street') {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'basemap-picker';
     const legend = document.createElement('legend');
@@ -13,7 +13,7 @@ export function createBasemapSelect(onChange: (style: string) => void) {
         input.type = 'radio';
         input.name = 'basemap';
         input.value = style;
-        input.checked = style === 'street';
+        input.checked = style === initialStyle;
         input.addEventListener('change', () => {
             if (input.checked) onChange(style);
         });
