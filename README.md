@@ -1,5 +1,7 @@
 # Charger Coverage
 
+https://chargercoverage.com
+
 The Python Starlette server serves the Next.js static export and the existing
 `/data/api/v1/*` endpoints from one process. Next.js is needed only to build the
 frontend; Node.js is not needed to run the deployed application.
