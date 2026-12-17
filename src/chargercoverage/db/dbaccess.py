@@ -162,8 +162,14 @@ def insert_stations():
                     dc_fast = get_evse(row, "EV DC Fast Count")
                     l2 = get_evse(row, "EV Level2 EVSE Num")
                     l1 = get_evse(row, "EV Level1 EVSE Num")
-                    open_date = "'" + row["Open Date"]+ "'" if row["Open Date"] else 'NULL'
-                    date_last_confirmed = "'" + row["Date Last Confirmed"]+ "'"  if row["Date Last Confirmed"] else 'NULL'
+                    open_date = (
+                        "'" + row["Open Date"] + "'" if row["Open Date"] else "NULL"
+                    )
+                    date_last_confirmed = (
+                        "'" + row["Date Last Confirmed"] + "'"
+                        if row["Date Last Confirmed"]
+                        else "NULL"
+                    )
                     query = f"""INSERT INTO station (id, network, fuel_type, dc_count, l2_count, l1_count, country, "state", access, restricted_access, workplace_access, open_date, date_last_confirmed, geom, geog, file, h3) VALUES (
                                     {row['ID']},
                                     {ev_network},
@@ -218,7 +224,9 @@ def insert_stations():
                                WHERE
                                    source_h3 = s.h3 AND distance > 0
                            );""")
-            logger.info(f"Updated {updated.rowcount} stations where reachability is already calculated")
+            logger.info(
+                f"Updated {updated.rowcount} stations where reachability is already calculated"
+            )
             logger.info("Deleting removed stations")
             removed = cur.execute(f"DELETE FROM station WHERE file != '{file}'")
             logger.info(f"Deleted {removed.rowcount} stations")

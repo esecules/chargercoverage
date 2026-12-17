@@ -130,7 +130,10 @@ def process_station_h3(cutoff_kilometers: float | int, station_cell: int):
                 if process_h3_point(cutoff_kilometers, alternate_coord, station_cell):
                     return
 
-def process_h3_point(cutoff_kilometers: float | int, source_coord: str, station_cell: int):
+
+def process_h3_point(
+    cutoff_kilometers: float | int, source_coord: str, station_cell: int
+):
     visited: set[int] = {station_cell}
     current_reachable: list[tuple[int, int, int]] = db.get_station_reachability_h3(
         station_cell
@@ -162,7 +165,7 @@ def process_h3_point(cutoff_kilometers: float | int, source_coord: str, station_
                         ring_reachable.append((ring_cell, dist, dist_inc_ferry))
                 except Exception as e:
                     if "Cannot find point" not in str(
-                            e
+                        e
                     ) and "Connection between locations not found" not in str(e):
                         raise e
                     else:

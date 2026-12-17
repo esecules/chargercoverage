@@ -1,4 +1,7 @@
-export function createBasemapSelect(onChange: (style: string) => void, initialStyle = 'street') {
+export function createBasemapSelect(
+    onChange: (style: string) => void,
+    initialStyle = 'street',
+) {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'basemap-picker';
     const legend = document.createElement('legend');

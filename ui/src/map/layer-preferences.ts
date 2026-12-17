@@ -7,9 +7,10 @@ export function readLayerPreferences(search: string, cookies: string) {
         return value === 'false' ? false : true;
     };
     return {
-        basemap: basemap && ['street', 'dark', 'light'].includes(basemap)
-            ? basemap
-            : 'street',
+        basemap:
+            basemap && ['street', 'dark', 'light'].includes(basemap)
+                ? basemap
+                : 'street',
         area: readLayer('area'),
         roads: readLayer('roads'),
         highlightStations: readLayer('highlightStations'),

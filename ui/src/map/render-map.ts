@@ -515,10 +515,18 @@ export function renderMap(
     let stationData: StationDensityCell[] = [];
     let stationRequest = 0;
     let singleStationCell: string | null = null;
-    const preferences = readLayerPreferences(window.location.search, document.cookie);
+    const preferences = readLayerPreferences(
+        window.location.search,
+        document.cookie,
+    );
     const dataLayers = {area: preferences.area, roads: preferences.roads};
     const initialUrl = new URL(window.location.href);
-    for (const key of ['basemap', 'area', 'roads', 'highlightStations'] as const) {
+    for (const key of [
+        'basemap',
+        'area',
+        'roads',
+        'highlightStations',
+    ] as const) {
         if (initialUrl.searchParams.has(key)) {
             saveLayerPreference(key, String(preferences[key]));
             initialUrl.searchParams.delete(key);
