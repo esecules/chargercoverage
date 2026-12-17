@@ -1,12 +1,13 @@
 import csv
 import logging
+import os
 from typing import Any, List, NamedTuple
 
 import h3
 import psycopg
 from black.trans import Callable
 
-from .config import config
+from . import config
 from .model import NetworkStateCount, NetworkInfo, EvseLevelCount, H3Count
 
 
@@ -47,7 +48,6 @@ def get_stations():
                         FROM station s 
                         WHERE NOT s.reachability_calculated
                           AND id != -1
-                          AND NOT EXISTS (SELECT 1 FROM station_reachability_h3 WHERE source_h3 = s.h3)
                         GROUP BY h3
                         ORDER BY ST_Y(ST_Centroid(h3_cell_to_boundary_geometry(h3::h3index))) DESC,  -- north to south
                                  ST_X(ST_Centroid(h3_cell_to_boundary_geometry(h3::h3index))) ASC;
@@ -150,7 +150,7 @@ def insert_stations():
     logger.info("Inserting stations")
     with psycopg.connect(**params) as conn:
         with conn.cursor() as cur:
-            file = "resources/alt_fuel_stations_elec_02122026.csv"
+            file = os.environ["STATIONS_FILENAME"]
             with open(file) as csvfile:
                 stationreader = csv.DictReader(csvfile, delimiter=",", quotechar='"')
                 for row in stationreader:
@@ -162,7 +162,9 @@ def insert_stations():
                     dc_fast = get_evse(row, "EV DC Fast Count")
                     l2 = get_evse(row, "EV Level2 EVSE Num")
                     l1 = get_evse(row, "EV Level1 EVSE Num")
-                    query = f"""INSERT INTO station (id, network, fuel_type, dc_count, l2_count, l1_count, country, "state", access, restricted_access, workplace_access, geom, geog, file, h3) VALUES (
+                    open_date = "'" + row["Open Date"]+ "'" if row["Open Date"] else 'NULL'
+                    date_last_confirmed = "'" + row["Date Last Confirmed"]+ "'"  if row["Date Last Confirmed"] else 'NULL'
+                    query = f"""INSERT INTO station (id, network, fuel_type, dc_count, l2_count, l1_count, country, "state", access, restricted_access, workplace_access, open_date, date_last_confirmed, geom, geog, file, h3) VALUES (
                                     {row['ID']},
                                     {ev_network},
                                     '{row['Fuel Type Code']}',
@@ -174,6 +176,8 @@ def insert_stations():
                                     '{row['Groups With Access Code'].lower()}',
                                     {bool(row['Restricted Access'].lower())},
                                     {bool(row['EV Workplace Charging'].lower())},
+                                    {open_date},
+                                    {date_last_confirmed},
                                     ST_SetSRID(ST_MakePoint({row['Longitude']}, {row['Latitude']}), 4326),
                                     ST_SetSRID(ST_MakePoint({row['Longitude']}, {row['Latitude']}), 4326)::geography,
                                     '{file}',
@@ -190,6 +194,8 @@ def insert_stations():
                                 access = EXCLUDED.access,
                                 restricted_access = EXCLUDED.restricted_access,
                                 workplace_access = EXCLUDED.workplace_access,
+                                open_date = EXCLUDED.open_date,
+                                date_last_confirmed = EXCLUDED.date_last_confirmed,
                                 geom = EXCLUDED.geom,
                                 geog = EXCLUDED.geog,
                                 reachability_calculated = CASE
@@ -201,8 +207,8 @@ def insert_stations():
                                 """
                     cur.execute(query)
             logger.info("Updating reachability")
-            cur.execute("""UPDATE
-                               station
+            updated = cur.execute("""UPDATE
+                               station s
                            SET reachability_calculated = true
                            WHERE
                                NOT reachability_calculated
@@ -210,10 +216,12 @@ def insert_stations():
                                SELECT 1
                                FROM station_reachability_h3
                                WHERE
-                                   source_h3 =  s.h3 AND distance > 0
+                                   source_h3 = s.h3 AND distance > 0
                            );""")
+            logger.info(f"Updated {updated.rowcount} stations where reachability is already calculated")
             logger.info("Deleting removed stations")
-            cur.execute(f"DELETE FROM station WHERE file != '{file}'")
+            removed = cur.execute(f"DELETE FROM station WHERE file != '{file}'")
+            logger.info(f"Deleted {removed.rowcount} stations")
             conn.commit()
 
 

@@ -5,6 +5,7 @@ export function mountMapAttribution(container: HTMLElement) {
     attribution.innerHTML = `
         <div class="map-attribution__credits">
             <a href="https://www.maptoolkit.com/copyright/">© MapToolkit</a>
+            <a href="https://openmaptiles.org/">© OpenMapTiles</a>
             <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
         </div>
         <details>

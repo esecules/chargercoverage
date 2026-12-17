@@ -17,3 +17,6 @@ cache_dir/
 /ui/out/
 /ui/next-env.d.ts
 /.idea
+/.githooks
+/secrets/
+/backup/

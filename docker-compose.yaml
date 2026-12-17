@@ -1,0 +1,66 @@
+
+services:
+  data-loader:
+    build: .
+    environment:
+      GRAPHHOPPER_HOST: graphhopper
+      GRAPHHOPPER_PORT: 8989
+      POSTGRESQL_ADDON_HOST: db
+      SECRET_ENV_FILE: /run/secrets/secret_env
+      BACKUP_DIR: /opt/chargercoverage/backup
+    secrets:
+      - secret_env
+    volumes:
+      - ./backup:/opt/chargercoverage/backup
+    restart: no
+    depends_on:
+      db:
+        condition: service_healthy
+      graphhopper:
+        condition: service_healthy
+  db:
+    build: ./src/chargercoverage/db/docker
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres # default database
+      DB_O11Y_PASSWORD: o11y-pass
+    command: postgres -c 'extension_control_path=/extensions/postgis/share:/extensions/h3_pg/share:/extensions/pg_wait_sampling/share:$$system' -c 'dynamic_library_path=/extensions/postgis/lib:/extensions/h3_pg/lib:/extensions/pg_wait_sampling/lib:$$libdir' -c shared_preload_libraries=pg_stat_statements,pg_wait_sampling,auto_explain -c pg_stat_statements.track=all -c max_connections=200 -c auto_explain.log_min_duration=1000 -c auto_explain.log_format=json -c auto_explain.log_analyze=on -c auto_explain.log_buffers=on -c auto_explain.log_timing=off -c auto_explain.log_nested_statements=on -c log_min_duration_statement=1000
+    volumes:
+      - /media/hdd1/docker-media/chargercoverage/pg_data:/var/lib/postgresql
+      - ./src/chargercoverage/db/docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  graphhopper:
+    build: ./graphhopper
+    restart: no
+    ports:
+      - "8989:8989"
+      - "8990:8990"
+    environment:
+      JAVA_OPTS: "-Xmx40g -XX:+UseZGC -XX:+ZGenerational"
+      GRAPHHOPPER_HOME: /opt/graphhopper
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://hostmachine:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_SERVICE_NAME: graphhopper
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment=dev,service.namespace=chargercoverage
+    volumes:
+      - /media/hdd1/docker-media/chargercoverage/osm:/opt/graphhopper/osm
+      - /media/hdd1/docker-media/chargercoverage/graphhopper/cache:/opt/graphhopper/cache
+    extra_hosts:
+      - "hostmachine:192.168.1.79"
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:8989/health || exit 1" ]
+      interval: 10s
+      timeout: 3s
+      retries: 300
+      start_period: 10s
+secrets:
+  secret_env:
+    file: secrets/secret.env

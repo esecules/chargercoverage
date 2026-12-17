@@ -1,21 +1,24 @@
 FROM eclipse-temurin:25-jdk
+ARG VERSION=11.1
+
 LABEL authors="esecules"
 
 RUN apt update && apt install -y wget
 RUN mkdir /opt/otel
-RUN wget -P /opt/otel https://github.com/grafana/grafana-opentelemetry-java/releases/latest/download/grafana-opentelemetry-java.jar
-RUN apt remove -y wget && apt autoremove -y --purge && apt clean
+RUN wget -q -P /opt/otel https://github.com/grafana/grafana-opentelemetry-java/releases/latest/download/grafana-opentelemetry-java.jar
 
-RUN mkdir /opt/graphhopper
-COPY graphhopper-web-11.0.jar /opt/graphhopper
-COPY config-example.yml /opt/graphhopper
-COPY graphhopper.sh /opt/graphhopper
-COPY entrypoint.sh /opt/graphhopper
-RUN chmod +x /opt/graphhopper/graphhopper.sh
-RUN chmod +x /opt/graphhopper/entrypoint.sh
+WORKDIR /opt/graphhopper
+RUN wget -q -O graphhopper-web.jar "https://github.com/graphhopper/graphhopper/releases/download/${VERSION}/graphhopper-web-${VERSION}.jar"
+
+COPY config-example.yml .
+COPY graphhopper.sh .
+COPY entrypoint.sh .
+COPY custom_models/ ./custom_models/
+RUN chmod +x graphhopper.sh
+RUN chmod +x entrypoint.sh
 ENV GRAPHHOPPER_HOME=/opt/graphhopper
 
 
 
-ENTRYPOINT ["/opt/graphhopper/entrypoint.sh"]
-CMD ["/opt/graphhopper/graphhopper.sh"]
+ENTRYPOINT ["./entrypoint.sh"]
+CMD ["./graphhopper.sh"]

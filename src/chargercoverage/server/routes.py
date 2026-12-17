@@ -178,7 +178,9 @@ def spt_request_handler(request: Request):
     except ValueError:
         return PlainTextResponse("invalid point or distance_limit", status_code=400)
     api_override = graphhopper_config.APIConfig()
-    api_override.base_path = "http://localhost:8989/"
+    host = os.environ.get("GRAPHHOPPER_HOST", "localhost")
+    port = os.environ.get("GRAPHHOPPER_PORT", "8989")
+    api_override.base_path = f"http://{host}:{port}/"
     api_override.timeout = 600.0
     try:
         tmp_path = Spt_service.getSPTToFile(

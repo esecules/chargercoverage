@@ -122,6 +122,15 @@ def process_stations(station_groups: list[tuple[list[int], int]]):
 
 def process_station_h3(cutoff_kilometers: float | int, station_cell: int):
     source_coord = ",".join(map(str, h3.cell_to_latlng(h3.int_to_str(station_cell))))
+    if not process_h3_point(cutoff_kilometers, source_coord, station_cell):
+        alternates = h3.cell_to_children(h3.int_to_str(station_cell))
+        for alternate in alternates:
+            alternate_coord = ",".join(map(str, h3.cell_to_latlng(alternate)))
+            if not alternate_coord == source_coord:
+                if process_h3_point(cutoff_kilometers, alternate_coord, station_cell):
+                    return
+
+def process_h3_point(cutoff_kilometers: float | int, source_coord: str, station_cell: int):
     visited: set[int] = {station_cell}
     current_reachable: list[tuple[int, int, int]] = db.get_station_reachability_h3(
         station_cell
@@ -153,7 +162,7 @@ def process_station_h3(cutoff_kilometers: float | int, station_cell: int):
                         ring_reachable.append((ring_cell, dist, dist_inc_ferry))
                 except Exception as e:
                     if "Cannot find point" not in str(
-                        e
+                            e
                     ) and "Connection between locations not found" not in str(e):
                         raise e
                     else:
@@ -164,13 +173,16 @@ def process_station_h3(cutoff_kilometers: float | int, station_cell: int):
         db.record_reachability_h3(station_cell, ring_reachable)
     if outer_cells_reached:
         db.mark_stations_calculated(station_cell)
+    return outer_cells_reached
 
 
 def get_spt_reachability(
     source_coord: str, cutoff_kilometers: float | int, station_cell: int
 ) -> list[tuple[int, float, float]]:
     api_override = graphhopper_config.APIConfig()
-    api_override.base_path = "http://localhost:8989/"
+    host = os.environ.get("GRAPHHOPPER_HOST", "localhost")
+    port = os.environ.get("GRAPHHOPPER_PORT", "8989")
+    api_override.base_path = f"http://{host}:{port}/"
     sums: dict[str, list[float]] = {}
     try:
         lines = Spt_service.getSPTLines(
@@ -253,7 +265,9 @@ def get_route_drive_dist(route: RouteResponse) -> tuple[float | int, float | int
 
 def get_route(source_coord: str, dest_coord: str):
     api_override = graphhopper_config.APIConfig()
-    api_override.base_path = "http://localhost:8989/"
+    host = os.environ.get("GRAPHHOPPER_HOST", "localhost")
+    port = os.environ.get("GRAPHHOPPER_PORT", "8989")
+    api_override.base_path = f"http://{host}:{port}/"
     route = Routing_service.getRoute(
         api_override,
         point=[source_coord, dest_coord],
