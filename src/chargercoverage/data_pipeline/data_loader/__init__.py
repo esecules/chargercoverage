@@ -68,7 +68,7 @@ def _init_worker():
 
 def load_data():
     # TODO Truncate stations and reachability tables, pull data from prod
-    db.insert_stations()
+    db.insert_stations_afdc()
     stations = db.get_stations()
     if stations:
         # Number of Pool Workers

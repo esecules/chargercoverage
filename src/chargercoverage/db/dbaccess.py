@@ -145,13 +145,14 @@ def mark_stations_calculated(station_cell: int):
             )
 
 
-def insert_stations():
+def insert_stations_afdc():
     params = config()
     logger.info("Inserting stations")
     with psycopg.connect(**params) as conn:
         with conn.cursor() as cur:
             file = os.environ["STATIONS_FILENAME"]
             with open(file) as csvfile:
+                inserted_rows = 0
                 stationreader = csv.DictReader(csvfile, delimiter=",", quotechar='"')
                 for row in stationreader:
                     ev_network = (
@@ -211,7 +212,10 @@ def insert_stations():
                                 file = EXCLUDED.file,
                                 h3 = EXCLUDED.h3
                                 """
-                    cur.execute(query)
+                    insert_result = cur.execute(query)
+                    inserted_rows += insert_result.rowcount
+
+            logger.info("Inserted {} rows".format(inserted_rows))
             logger.info("Updating reachability")
             updated = cur.execute("""UPDATE
                                station s
